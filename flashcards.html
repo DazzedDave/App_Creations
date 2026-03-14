@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Learn Spanish!</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+
+    <header>
+      <h1>🌮 ¡Hola! Learn Spanish</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="flashcards.html">Flashcards</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <h2 id="topic-title">Flashcards</h2>
+      <p class="instructions">Click the card (or the Flip button) to reveal the answer!</p>
+
+      <!-- The flashcard itself — clicking it will flip it over via JavaScript -->
+      <div id="flashcard-container">
+        <div id="flashcard" class="card">
+          <!-- Front side shows the Spanish word -->
+          <div class="card-front">
+            <p id="spanish-word">gato</p>
+          </div>
+          <!-- Back side shows the English translation -->
+          <div class="card-back">
+            <p id="english-word">cat</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons to navigate between cards -->
+      <div id="controls">
+        <button id="prev-btn">← Back</button>
+        <span id="counter">1 / 8</span>
+        <button id="next-btn">Next →</button>
+        <button id="flip-btn">Flip Card 🔄</button>
+      </div>
+
+      <!-- Choose which topic to study -->
+      <div id="topic-selector">
+        <p>Choose a topic:</p>
+        <button onclick="loadTopic('numbers')">🔢 Numbers</button>
+        <button onclick="loadTopic('colors')">🎨 Colors</button>
+        <button onclick="loadTopic('animals')">🐾 Animals</button>
+        <button onclick="loadTopic('common')">💬 Common Words</button>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>Keep practicing every day! 🌟</p>
+    </footer>
+
+    <!-- Script goes at the BOTTOM of body so the HTML loads before JS tries to find elements -->
+    <script src="js/flashcards.js"></script>
+
+  </body>
+</html>

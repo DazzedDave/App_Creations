@@ -1,0 +1,370 @@
+/* =============================================
+   CSS VARIABLES
+   Define colors once here, reuse them everywhere.
+   Change a color in one place and it updates the whole site!
+   ============================================= */
+:root {
+  --primary:   #FF6B6B;   /* coral red — used for header and buttons */
+  --secondary: #4ECDC4;   /* teal — used for flashcard fronts */
+  --accent:    #FFE66D;   /* yellow — used for selected items and card backs */
+  --bg:        #F7F9FC;   /* soft off-white background */
+  --text:      #2D3436;   /* dark gray — easier on the eyes than pure black */
+  --success:   #6BCB77;   /* green — correct answers */
+  --font:      'Comic Sans MS', 'Chalkboard SE', cursive;
+}
+
+/* =============================================
+   RESET & BASE STYLES
+   Browsers apply default styles (margins, padding) to elements.
+   We reset them so we start fresh and control everything ourselves.
+   ============================================= */
+* {
+  box-sizing: border-box; /* padding doesn't add to the element's size */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* =============================================
+   HEADER & NAVIGATION
+   ============================================= */
+header {
+  background: var(--primary);
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+header h1 {
+  color: white;
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+nav {
+  display: flex;           /* puts nav links side by side */
+  justify-content: center;
+  gap: 24px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;   /* removes the default underline */
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 6px 16px;
+  border-radius: 20px;
+  transition: background 0.2s; /* smooth color change on hover */
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* =============================================
+   MAIN CONTENT AREA
+   ============================================= */
+main {
+  max-width: 900px;
+  margin: 0 auto;          /* centers the content horizontally */
+  padding: 40px 20px;
+  text-align: center;
+}
+
+main h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.instructions {
+  color: #636e72;
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+/* =============================================
+   HOME PAGE — TOPIC CARDS
+   flexbox makes the cards sit side by side and wrap to a new row on small screens
+   ============================================= */
+#welcome {
+  margin-bottom: 40px;
+}
+
+#welcome p {
+  font-size: 1.1rem;
+  color: #636e72;
+  margin-top: 8px;
+}
+
+#topics {
+  display: flex;           /* lay out children side by side */
+  flex-wrap: wrap;         /* wrap to next line if screen is too narrow */
+  gap: 24px;
+  justify-content: center;
+}
+
+.topic-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px 24px;
+  width: 190px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.topic-card:hover {
+  transform: scale(1.06);  /* slightly enlarges the card on hover */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.topic-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.topic-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.topic-card p {
+  font-size: 0.9rem;
+  color: #636e72;
+  margin-bottom: 16px;
+}
+
+.topic-card a {
+  display: inline-block;
+  background: var(--secondary);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+
+.topic-card a:hover {
+  opacity: 0.85;
+}
+
+/* =============================================
+   SHARED BUTTON STYLE
+   ============================================= */
+button {
+  background: var(--primary);
+  color: white;
+  border: none;            /* removes the default browser border */
+  padding: 12px 28px;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-family: var(--font);
+  cursor: pointer;         /* shows the hand cursor on hover */
+  margin: 8px;
+  font-weight: bold;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover {
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+
+button:active {
+  transform: scale(0.97);  /* button "presses in" when clicked */
+}
+
+/* =============================================
+   FLASHCARD — 3D FLIP EFFECT
+   This is a classic CSS 3D trick:
+   1. The container sets up "perspective" (like a vanishing point for 3D)
+   2. The card holds both front and back, stacked on top of each other
+   3. Clicking adds the "flipped" class which rotates the card 180 degrees
+   4. backface-visibility: hidden means each face hides when it faces away
+   ============================================= */
+#flashcard-container {
+  perspective: 1000px;     /* depth of the 3D effect */
+  margin: 20px auto;
+}
+
+#flashcard {
+  width: 340px;
+  height: 210px;
+  position: relative;
+  transform-style: preserve-3d;   /* children exist in 3D space */
+  transition: transform 0.6s;     /* smooth 0.6s rotation animation */
+  cursor: pointer;
+  margin: 0 auto;
+}
+
+/* When JS adds the "flipped" class, the card rotates 180 degrees */
+#flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;       /* stack front and back on top of each other */
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;   /* hide this face when it rotates away */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  font-size: 2.2rem;
+  font-weight: bold;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.card-front {
+  background: var(--secondary);
+  color: white;
+}
+
+.card-back {
+  background: var(--accent);
+  color: var(--text);
+  transform: rotateY(180deg);   /* starts pre-rotated so it's hidden initially */
+}
+
+/* =============================================
+   FLASHCARD CONTROLS
+   ============================================= */
+#controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+#counter {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #636e72;
+  min-width: 60px;
+}
+
+#topic-selector {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 2px dashed #dfe6e9;
+}
+
+#topic-selector p {
+  font-size: 1rem;
+  color: #636e72;
+  margin-bottom: 12px;
+}
+
+/* Make topic selector buttons look different from the main buttons */
+#topic-selector button {
+  background: white;
+  color: var(--text);
+  border: 2px solid var(--secondary);
+  font-size: 0.9rem;
+  padding: 8px 18px;
+}
+
+#topic-selector button:hover {
+  background: var(--secondary);
+  color: white;
+  opacity: 1;
+}
+
+/* =============================================
+   QUIZ GAME
+   ============================================= */
+#score {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+
+#game-board {
+  display: flex;
+  gap: 50px;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 20px auto;
+}
+
+.column-label {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #636e72;
+  margin-bottom: 12px;
+}
+
+/* Each matchable word button in the quiz */
+.match-option {
+  display: block;
+  width: 180px;
+  background: white;
+  border: 3px solid var(--secondary);
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin: 10px 0;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-family: var(--font);
+  font-weight: bold;
+  text-align: center;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.match-option:hover {
+  background: #f0fffe;
+  transform: scale(1.03);
+}
+
+/* Yellow highlight when a word is selected */
+.match-option.selected {
+  background: var(--accent);
+  border-color: #f0c800;
+}
+
+/* Green when a match is correct */
+.match-option.correct {
+  background: var(--success);
+  color: white;
+  border-color: var(--success);
+  cursor: default;
+}
+
+/* Red flash when a match is wrong */
+.match-option.incorrect {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+#result-message {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--success);
+  margin-top: 16px;
+  min-height: 36px;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #b2bec3;
+  font-size: 0.95rem;
+  margin-top: 40px;
+}

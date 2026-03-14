@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Learn Spanish!</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+
+    <header>
+      <h1>🌮 ¡Hola! Learn Spanish</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="flashcards.html">Flashcards</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <h2>Match the Words! 🎯</h2>
+      <p class="instructions">Click a Spanish word on the left, then click its English match on the right.</p>
+
+      <p id="score">Score: 0 / 5</p>
+
+      <!-- The game board has two columns: Spanish words on the left, English on the right -->
+      <div id="game-board">
+        <div id="spanish-column">
+          <p class="column-label">Spanish</p>
+          <!-- Buttons are added here by JavaScript -->
+        </div>
+        <div id="english-column">
+          <p class="column-label">English</p>
+          <!-- Buttons are added here by JavaScript -->
+        </div>
+      </div>
+
+      <button id="new-game-btn">New Game 🔀</button>
+      <p id="result-message"></p>
+
+    </main>
+
+    <footer>
+      <p>Keep practicing every day! 🌟</p>
+    </footer>
+
+    <!-- Script goes at the BOTTOM of body -->
+    <script src="js/quiz.js"></script>
+
+  </body>
+</html>

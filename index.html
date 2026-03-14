@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- meta charset tells the browser to support Spanish characters like á, é, ó, ñ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Spanish!</title>
+    <!-- This line connects our CSS file so the page looks nice -->
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+
+    <!-- The header sits at the top of every page -->
+    <header>
+      <h1>🌮 ¡Hola! Learn Spanish</h1>
+      <!-- nav holds our navigation links to other pages -->
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="flashcards.html">Flashcards</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+    </header>
+
+    <!-- main holds the main content of the page -->
+    <main>
+
+      <section id="welcome">
+        <h2>Welcome, Amigos! 🎉</h2>
+        <p>Pick a topic below and start learning Spanish words today.</p>
+      </section>
+
+      <!-- The four topic cards — each links to the flashcards page with a ?topic= parameter -->
+      <section id="topics">
+
+        <div class="topic-card">
+          <div class="topic-emoji">🔢</div>
+          <h3>Numbers</h3>
+          <p>uno, dos, tres...</p>
+          <a href="flashcards.html?topic=numbers">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-emoji">🎨</div>
+          <h3>Colors</h3>
+          <p>rojo, azul, verde...</p>
+          <a href="flashcards.html?topic=colors">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-emoji">🐾</div>
+          <h3>Animals</h3>
+          <p>gato, perro, pájaro...</p>
+          <a href="flashcards.html?topic=animals">Start Learning</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="topic-emoji">💬</div>
+          <h3>Common Words</h3>
+          <p>hola, gracias, amigo...</p>
+          <a href="flashcards.html?topic=common">Start Learning</a>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Keep practicing every day! 🌟</p>
+    </footer>
+
+  </body>
+</html>
